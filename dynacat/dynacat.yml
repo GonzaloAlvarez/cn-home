@@ -86,6 +86,7 @@ pages:
                   - { title: NVR (Frigate),  url: https://nvr.cerberus.lan }
                   - { title: Print (CUPS),   url: http://printer.lan:631 }
                   - { title: Scan,           url: https://scan.print.lan }
+                  - { title: Devices,        url: https://devices.lab.gn.al }
                   - { title: pfSense,        url: https://router.lan }
               - title: Cluster
                 color: 10 70 50
@@ -129,6 +130,8 @@ pages:
               - { title: Authentik,      url: https://auth.neptune.lan,          icon: di:authentik,      allow-insecure: true, alt-status-codes: [302] }
               - { title: Firefox Sync,   url: https://accounts.fxa.neptune.lan,  icon: di:firefox,        allow-insecure: true, check-url: https://accounts.fxa.neptune.lan/.well-known/fxa-client-configuration }
               - { title: Home Assistant, url: https://homeiot.lan,               icon: di:home-assistant, allow-insecure: true }
+              # cn-devices — UpSnap on kaiser (host net :8087); /api/health answers 200 unauthenticated
+              - { title: Devices,        url: https://devices.lab.gn.al,         icon: mdi:power-settings, allow-insecure: true, check-url: https://devices.lab.gn.al/api/health }
               - { title: Outline,        url: https://outline.lab.gn.al,         icon: di:outline,        allow-insecure: true, check-url: https://outline.lab.gn.al/_health }
               # cn-paperless — Paperless-ngx on kaiser (ts-docs :8000); / 302s to the login page, probe that (200 unauth)
               - { title: Paperless,      url: https://docs.lab.gn.al,            icon: di:paperless-ngx,  allow-insecure: true, check-url: https://docs.lab.gn.al/accounts/login/ }

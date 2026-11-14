@@ -69,6 +69,15 @@ http:
         replacement: "https://docs.lab.gn.al/${1}"
         permanent: true
 
+    # ── cn-devices canonical-URL redirect ────────────────────────────────
+    # devices.kaiser.lan → devices.lab.gn.al (301). UpSnap's Authentik OIDC
+    # redirect URI is strict on the canonical origin (cn-devices).
+    devices-canonical:
+      redirectRegex:
+        regex: "^https://devices\\.${LAN_DOMAIN}/(.*)"
+        replacement: "https://devices.lab.gn.al/${1}"
+        permanent: true
+
     # ── OpenCloud canonical-URL redirect ─────────────────────────────────
     # drive.kaiser.lan → drive.lab.gn.al (301): OC_URL and the public OIDC
     # client's redirect URIs are bound to one origin (cn-opencloud).
@@ -287,6 +296,28 @@ http:
       tls:
         certResolver: stepca
 
+    # cn-devices — UpSnap device power dashboard. Backend is UpSnap on the host
+    # netns, 127.0.0.1:8087 (no sidecar: WoL broadcasts need kaiser's real NIC).
+    # Native OIDC (Authentik via PocketBase) — no forward-auth. Same canonical
+    # shape as docs: alias 301s, canonical name gets a step-ca leaf here
+    # (Technitium record + pfSense override devices.lab.gn.al → kaiser);
+    # tailnet clients reach this same router through traefik-lab's file route
+    # over infra-exit (cn-root-docker/tailnet/traefik/dynamic/devices.yml).
+    devices:
+      rule: "Host(`devices.${LAN_DOMAIN}`)"
+      entryPoints: [websecure]
+      middlewares:
+        - devices-canonical
+      service: noop@internal
+      tls:
+        certResolver: stepca
+    devices-lab:
+      rule: "Host(`devices.lab.gn.al`)"
+      entryPoints: [websecure]
+      service: devices
+      tls:
+        certResolver: stepca
+
     # cn-opencloud — OpenCloud (the Drive replacement). Backend is the ts-drive
     # sidecar's published 127.0.0.1:9200. Native OIDC (public client `web`
     # against Authentik) inside OpenCloud — no forward-auth. Same canonical
@@ -488,6 +519,13 @@ http:
         passHostHeader: true
         servers:
           - url: "http://127.0.0.1:8000"
+
+    # cn-devices UpSnap backend — 127.0.0.1:8087 on the host (network_mode: host).
+    devices:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://127.0.0.1:8087"
 
     # cn-opencloud OpenCloud backend — 127.0.0.1:9200 published by the ts-drive
     # Tailscale sidecar in cn-opencloud. passHostHeader so OpenCloud sees
