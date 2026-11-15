@@ -101,6 +101,21 @@ pages:
           # allow-insecure: true everywhere (this container doesn't trust the
           # step-ca root that signs every *.kaiser.lan / .lan / .neptune.lan leaf).
           # k8s cluster + Authentik-gated apps are intentionally bookmarks-only.
+          # cn-devices — live power/SSH state from the exporter on the host
+          # (plain HTTP over the bridge gateway; no step-ca involved).
+          - type: custom-api
+            title: Devices
+            cache: 30s
+            url: http://host.docker.internal:8088/devices.json
+            template: |
+              {{ if ne .Response.StatusCode 200 }}<p class="color-negative">exporter answered {{ .Response.StatusCode }}</p>
+              {{ else }}{{ $devs := .JSON.Array "devices" }}
+                {{ if eq (len $devs) 0 }}<p class="color-subdue">No devices.</p>
+                {{ else }}<ul class="list list-gap-10">{{ range $devs }}
+                  <li class="flex items-center gap-10">
+                    <span class="{{ if eq (.String "status") "online" }}color-positive{{ else if eq (.String "status") "pending" }}color-highlight{{ else }}color-negative{{ end }}">●</span>
+                    <a class="size-h4 color-highlight" href="https://devices.lab.gn.al">{{ .String "name" }}</a>
+                    <span class="color-subdue">{{ .String "status" }}{{ if ne (.String "ssh") "" }} · ssh {{ .String "ssh" }}{{ end }}</span></li>{{ end }}</ul>{{ end }}{{ end }}
           - type: monitor
             title: Status
             cache: 1m

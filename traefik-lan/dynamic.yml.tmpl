@@ -317,6 +317,16 @@ http:
       service: devices
       tls:
         certResolver: stepca
+    # cn-devices exporter: Prometheus text + the homepage JSON, unauthenticated
+    # read-only state (device name, online, ssh dot). Same host, two paths, so
+    # the VPS Prometheus/Glance reach it through traefik-lab → this router.
+    devices-exporter:
+      rule: "Host(`devices.lab.gn.al`) && (Path(`/metrics`) || Path(`/devices.json`))"
+      entryPoints: [websecure]
+      priority: 200
+      service: devices-exporter
+      tls:
+        certResolver: stepca
 
     # cn-opencloud — OpenCloud (the Drive replacement). Backend is the ts-drive
     # sidecar's published 127.0.0.1:9200. Native OIDC (public client `web`
@@ -526,6 +536,11 @@ http:
         passHostHeader: true
         servers:
           - url: "http://127.0.0.1:8087"
+    # cn-devices exporter — 0.0.0.0:8088 on the host (UFW: docker bridges only).
+    devices-exporter:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8088"
 
     # cn-opencloud OpenCloud backend — 127.0.0.1:9200 published by the ts-drive
     # Tailscale sidecar in cn-opencloud. passHostHeader so OpenCloud sees

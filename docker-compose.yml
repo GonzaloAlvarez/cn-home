@@ -57,6 +57,10 @@ services:
       - "127.0.0.1:8085:8080"
     volumes:
       - ./dynacat/dynacat.yml:/app/config/dynacat.yml:ro
+    extra_hosts:
+      # the Devices widget reads cn-devices' exporter on the host (:8088,
+      # UFW-admitted from the docker bridges), same hop Prometheus uses
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
 
 volumes:
