@@ -87,6 +87,8 @@ pages:
                   - { title: Print (CUPS),   url: http://printer.lan:631 }
                   - { title: Scan,           url: https://scan.print.lan }
                   - { title: Devices,        url: https://devices.lab.gn.al }
+                  - { title: GitLab,         url: https://gitlab.lab.gn.al }
+                  - { title: Cockpit (vulcan), url: https://system.vulcan.lan }
                   - { title: pfSense,        url: https://router.lan }
               - title: Cluster
                 color: 10 70 50
@@ -147,6 +149,10 @@ pages:
               - { title: Home Assistant, url: https://homeiot.lan,               icon: di:home-assistant, allow-insecure: true }
               # cn-devices — UpSnap on kaiser (host net :8087); /api/health answers 200 unauthenticated
               - { title: Devices,        url: https://devices.lab.gn.al,         icon: mdi:power-settings, allow-insecure: true, check-url: https://devices.lab.gn.al/api/health }
+              # cn-gitlab on vulcan.lan (LAN copy behind cn-vulcan's traefik-lan); / 302s to the sign-in page, probe that (200 unauth)
+              - { title: GitLab,         url: https://gitlab.lab.gn.al,          icon: di:gitlab,         allow-insecure: true, check-url: https://gitlab.lab.gn.al/users/sign_in }
+              # cn-vulcan — Cockpit system console for vulcan.lan (LAN only; the login page answers 200)
+              - { title: Cockpit (vulcan), url: https://system.vulcan.lan,         icon: mdi:console,       allow-insecure: true }
               - { title: Outline,        url: https://outline.lab.gn.al,         icon: di:outline,        allow-insecure: true, check-url: https://outline.lab.gn.al/_health }
               # cn-paperless — Paperless-ngx on kaiser (ts-docs :8000); / 302s to the login page, probe that (200 unauth)
               - { title: Paperless,      url: https://docs.lab.gn.al,            icon: di:paperless-ngx,  allow-insecure: true, check-url: https://docs.lab.gn.al/accounts/login/ }
