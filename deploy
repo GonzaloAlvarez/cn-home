@@ -169,7 +169,7 @@ fi
 echo
 echo "==> 4/4 verification"
 
-SUBDOMAINS=(home grafana prometheus alertmanager loki portainer)
+SUBDOMAINS=(home grafana prometheus alertmanager loki portainer alerts)
 fail=0
 
 echo

@@ -87,6 +87,21 @@ http:
         replacement: "https://drive.lab.gn.al/${1}"
         permanent: true
 
+    # ── cn-alerts canonical-URL redirect ─────────────────────────────────
+    # alerts.kaiser.lan → alerts.lab.gn.al (301). Keep bakes NEXTAUTH_URL and
+    # its Authentik redirect URI into the canonical origin (cn-alerts).
+    alerts-canonical:
+      redirectRegex:
+        regex: "^https://alerts\\.${LAN_DOMAIN}/(.*)"
+        replacement: "https://alerts.lab.gn.al/${1}"
+        permanent: true
+    # Keep's API lives on the same host under /v2 (its Helm-chart shape); the
+    # backend itself serves at /, so the prefix is stripped. Used by the three
+    # Alertmanagers' webhooks and the VPS scrape; the UI proxies internally.
+    alerts-v2strip:
+      stripPrefix:
+        prefixes: ["/v2"]
+
   routers:
     # Catch-all: any HTTP request hitting Traefik on :80 is bumped to :443.
     http-catchall:
@@ -328,6 +343,35 @@ http:
       tls:
         certResolver: stepca
 
+    # cn-alerts — Keep alert console + triage agent (ts-alerts sidecar). Native
+    # OIDC (Authentik) — no forward-auth. Canonical shape like docs/devices:
+    # the alias 301s, the canonical name gets a step-ca leaf here (Technitium
+    # record + pfSense override alerts.lab.gn.al → kaiser); tailnet clients
+    # reach the sidecar through traefik-lab via consul-register.
+    alerts:
+      rule: "Host(`alerts.${LAN_DOMAIN}`)"
+      entryPoints: [websecure]
+      middlewares:
+        - alerts-canonical
+      service: noop@internal
+      tls:
+        certResolver: stepca
+    alerts-lab:
+      rule: "Host(`alerts.lab.gn.al`)"
+      entryPoints: [websecure]
+      service: alerts
+      tls:
+        certResolver: stepca
+    # Keep backend API under /v2 (longer rule → higher priority than alerts-lab)
+    alerts-api:
+      rule: "Host(`alerts.lab.gn.al`) && PathPrefix(`/v2`)"
+      entryPoints: [websecure]
+      middlewares:
+        - alerts-v2strip
+      service: alerts-api
+      tls:
+        certResolver: stepca
+
     # cn-opencloud — OpenCloud (the Drive replacement). Backend is the ts-drive
     # sidecar's published 127.0.0.1:9200. Native OIDC (public client `web`
     # against Authentik) inside OpenCloud — no forward-auth. Same canonical
@@ -541,6 +585,18 @@ http:
       loadBalancer:
         servers:
           - url: "http://127.0.0.1:8088"
+    # cn-alerts Keep UI — ts-alerts sidecar publishes 127.0.0.1:3005 (container :3000)
+    alerts:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://127.0.0.1:3005"
+    # cn-alerts Keep API — 127.0.0.1:8089 (container :8080), reached as /v2 above
+    alerts-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://127.0.0.1:8089"
 
     # cn-opencloud OpenCloud backend — 127.0.0.1:9200 published by the ts-drive
     # Tailscale sidecar in cn-opencloud. passHostHeader so OpenCloud sees

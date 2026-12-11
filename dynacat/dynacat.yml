@@ -83,6 +83,7 @@ pages:
                   - { title: LibreChat,      url: https://chat.kaiser.lan }
                   - { title: Exercises,      url: https://exercises.kaiser.lan }
                   - { title: LLM Router,     url: https://llmrouter.lab.gn.al/v1/models }
+                  - { title: Alerts,         url: https://alerts.lab.gn.al }
                   - { title: NVR (Frigate),  url: https://nvr.cerberus.lan }
                   - { title: Print (CUPS),   url: http://printer.lan:631 }
                   - { title: Scan,           url: https://scan.print.lan }
@@ -164,6 +165,8 @@ pages:
               - { title: Exercises,      url: https://exercises.kaiser.lan,      icon: mdi:weight-lifter, allow-insecure: true }
               # cn-llmrouter — LiteLLM gateway on kaiser (ts-llmrouter sidecar :4000); /health/liveliness is unauthenticated
               - { title: LLM Router,     url: https://llmrouter.lab.gn.al/v1/models, icon: mdi:router-network, allow-insecure: true, check-url: https://llmrouter.lab.gn.al/health/liveliness }
+              # cn-alerts — Keep console (ts-alerts sidecar :3005 UI / :8089 API); /v2/healthcheck is the unauthenticated backend health
+              - { title: Alerts,         url: https://alerts.lab.gn.al,          icon: mdi:bell-alert,     allow-insecure: true, check-url: https://alerts.lab.gn.al/v2/healthcheck }
               - { title: pfSense,        url: https://router.lan,                icon: di:pfsense,        allow-insecure: true }
               - { title: Technitium DNS, url: https://dns.pki.lan,               icon: mdi:dns,           allow-insecure: true }
 
