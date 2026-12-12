@@ -46,6 +46,18 @@ pages:
                   - { title: Alertmanager, url: https://alertmanager.kaiser.lan }
                   - { title: Loki,         url: https://loki.kaiser.lan }
                   - { title: Portainer,    url: https://portainer.kaiser.lan }
+                  - { title: Alerts,       url: https://alerts.lab.gn.al }
+              - title: Development
+                color: 45 70 50
+                links:
+                  - { title: GitLab,       url: https://gitlab.lab.gn.al }
+              - title: Infra
+                color: 120 55 45
+                links:
+                  - { title: Authentik,        url: https://auth.neptune.lan }
+                  - { title: LLM Router,       url: https://llmrouter.lab.gn.al/v1/models }
+                  - { title: Cockpit (vulcan), url: https://system.vulcan.lan }
+                  - { title: pfSense,          url: https://router.lan }
               - title: Torrent
                 color: 340 70 50
                 links:
@@ -72,7 +84,6 @@ pages:
               - title: Apps
                 color: 200 70 50
                 links:
-                  - { title: Authentik,      url: https://auth.neptune.lan }
                   - { title: Firefox Sync,   url: https://accounts.fxa.neptune.lan }
                   - { title: Home Assistant, url: https://homeiot.lan }
                   - { title: Outline,        url: https://outline.lab.gn.al }
@@ -82,15 +93,10 @@ pages:
                   - { title: SparkyFitness,  url: https://fitness.kaiser.lan }
                   - { title: LibreChat,      url: https://chat.kaiser.lan }
                   - { title: Exercises,      url: https://exercises.kaiser.lan }
-                  - { title: LLM Router,     url: https://llmrouter.lab.gn.al/v1/models }
-                  - { title: Alerts,         url: https://alerts.lab.gn.al }
                   - { title: NVR (Frigate),  url: https://nvr.cerberus.lan }
                   - { title: Print (CUPS),   url: http://printer.lan:631 }
                   - { title: Scan,           url: https://scan.print.lan }
                   - { title: Devices,        url: https://devices.lab.gn.al }
-                  - { title: GitLab,         url: https://gitlab.lab.gn.al }
-                  - { title: Cockpit (vulcan), url: https://system.vulcan.lan }
-                  - { title: pfSense,        url: https://router.lan }
               - title: Cluster
                 color: 10 70 50
                 links:
